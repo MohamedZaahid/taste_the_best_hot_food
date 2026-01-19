@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Taste the Best Hot Foods — Contact</title>
+  <meta name="description" content="Contact — Horaires et emplacements du food truck, téléphone cliquable pour appeler.">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .hours, .phone { margin-bottom: 2rem; }
+    .hours h2, .phone h2 { font-size: clamp(1.2rem, 4vw, 1.5rem); margin-top: 1.5rem; margin-bottom: 0.75rem; }
+    .hours p, .phone p { font-size: clamp(0.95rem, 2vw, 1.05rem); margin: 0.75rem 0; }
+    .maps-container { margin: 2rem 0 3rem 0; }
+    .map-frame { width: 100%; height: 500px; border: none; border-radius: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .map-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem; }
+    .map-header h2 { margin: 0; font-size: clamp(1.3rem, 4vw, 1.8rem); }
+    .map-link { display: inline-block; padding: 0.8rem 1.8rem; background: var(--accent); color: white; text-decoration: none; border-radius: 6px; font-size: clamp(0.9rem, 2vw, 1rem); font-weight: 600; transition: all 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .map-link:hover { background: #a03225; transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+    .map-info { margin-top: 1.5rem; padding: 1rem; background: #fff; border-left: 4px solid var(--accent); font-size: clamp(0.9rem, 2vw, 1rem); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a class="logo" href="index.html">Taste the Best Hot Foods</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">☰</button>
+      <ul id="main-nav" class="nav-list">
+        <li><a href="index.html" data-i18n="nav.home">Accueil</a></li>
+        <li><a href="indian.html" data-i18n="nav.menu">Menu Indien</a></li>
+        <li><a href="burger.html">Burger & Kebab</a></li>
+        <li><a href="grand-plat.html">Grand Plat</a></li>
+        <li><a href="chef.html" data-i18n="nav.chef">À propos</a></li>
+        <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+      <div class="lang-switch">
+        <button id="lang-fr" aria-pressed="true">FR</button>
+        <button id="lang-en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container contact">
+    <h1 data-i18n="contact.title">Contact</h1>
+
+    <section class="hours">
+      <h2 data-i18n="contact.hoursTitle">Horaires & lieux</h2>
+      <p><strong>11h30 – 14h00</strong> : ZI Le Tresi 2, 1028 Préverenges (Zarook - Indien à l'emporter)</p>
+      <p><strong>Après-midi et soir</strong> : Parking Coop Prélaz, 1004 Lausanne</p>
+    </section>
+
+    <section class="maps-container">
+      <div class="map-header">
+        <h2>📍 La Caravane — Ouvert 11h30 - 14h00</h2>
+        <a class="map-link" href="https://www.google.com/maps/place/Zarook+-+Indien+%C3%A0+l'emporter/@46.5220339,6.5294186,19.73z/data=!4m6!3m5!1s0x478c3100570dc7e7:0x7178e87e5ab7a967!8m2!3d46.5220489!4d6.5295015!16s%2Fg%2F11wbjcv4gr?entry=ttu&g_ep=EgoyMDI2MDExMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">VOIR SUR GOOGLE MAPS</a>
+      </div>
+      <iframe class="map-frame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d347.8!2d6.5295015!3d46.5220489!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x478c3100570dc7e7%3A0x7178e87e5ab7a967!2sZarook%20-%20Indien%20%C3%A0%20l'emporter!5e0!3m2!1sfr!2sch!4v1704067200000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="map-info">
+        <p><strong>Zarook - Indien à l'emporter</strong><br>ZI Le Tresi 2, 1028 Préverenges</p>
+      </div>
+    </section>
+
+    <section class="maps-container">
+      <div class="map-header">
+        <h2>📍 Commandes du soir — Venir chercher ici</h2>
+        <a class="map-link" href="https://www.google.com/maps/search/pr%C3%A9laz/@46.5265403,6.611236,21z?entry=ttu&g_ep=EgoyMDI2MDExMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">VOIR SUR GOOGLE MAPS</a>
+      </div>
+      <iframe class="map-frame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d86.9!2d6.611236!3d46.5265403!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDbCsDMxJzM1LjUiTiA2wrAzNic0MC41IkU!5e0!3m2!1sfr!2sch!4v1704067300000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="map-info">
+        <p><strong>Parking Coop Prélaz</strong><br>1004 Lausanne</p>
+        <p style="margin-top: 0.75rem; font-style: italic; color: #666;">Pour les commandes du soir, venez chercher ici.</p>
+      </div>
+    </section>
+
+    <section class="phone">
+      <h2 data-i18n="contact.phoneTitle">Téléphone</h2>
+      <p><a href="tel:+41787120738">078 712 07 38</a></p>
+      <p><small data-i18n="contact.orderNote">Commandes possibles à l’avance</small></p>
+      <p><a class="btn btn-call" href="tel:+41787120738" data-i18n="contact.call">Appeler</a></p>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

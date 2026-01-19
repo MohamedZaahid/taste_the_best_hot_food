@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Taste the Best Hot Foods — À propos du chef</title>
+  <meta name="description" content="À propos du chef — Samsudeen Mohamed Zarook, chef spécialiste de cuisine indienne et sri-lankaise.">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .chef-photo { width: 100%; height: 450px; background: #fafafa; border-radius: 0; margin-bottom: 1.5rem; overflow:hidden; padding: 0; box-sizing: border-box; }
+    .chef-photo img { object-fit: contain !important; background: #fafafa; }
+    @media(min-width:640px) {
+      .chef { display: flex; gap: 2rem; align-items: flex-start; }
+      .chef-photo { width: 450px; height: 450px; min-width: 450px; flex-shrink: 0; margin-bottom: 0; padding: 0; }
+      .chef-bio { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a class="logo" href="index.html">Taste the Best Hot Foods</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">☰</button>
+      <ul id="main-nav" class="nav-list">
+        <li><a href="index.html" data-i18n="nav.home">Accueil</a></li>
+        <li><a href="indian.html" data-i18n="nav.menu">Menu Indien</a></li>
+        <li><a href="burger.html">Burger & Kebab</a></li>
+        <li><a href="grand-plat.html">Grand Plat</a></li>
+        <li><a href="chef.html" data-i18n="nav.chef">À propos</a></li>
+        <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+      <div class="lang-switch">
+        <button id="lang-fr" aria-pressed="true">FR</button>
+        <button id="lang-en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1 data-i18n="chef.title">À propos du chef</h1>
+    <section class="chef">
+      <div class="chef-photo" aria-hidden="true">
+        <img src="images/chef_cuisine.jfif" alt="Chef Samsudeen Mohamed Zarook" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+      <div class="chef-bio">
+        <h2>Samsudeen Mohamed Zarook — <span data-i18n="chef.role">Chef</span></h2>
+        <p data-i18n="chef.description">Chef passionné de cuisine indienne et sri-lankaise, il propose depuis plus de 10 ans des plats inspirés de recettes traditionnelles et préparés avec soin, à base d’épices qui font voyager les papilles en Asie du Sud.</p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

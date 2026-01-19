@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Grand Plat</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .grid-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:1rem}
+    @media(max-width:480px){.grid-list{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}}
+    @media(min-width:768px){.grid-list{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
+    .item-card{background:white;border-radius:8px;overflow:hidden;text-align:center;padding:8px;box-shadow:0 1px 4px rgba(0,0,0,0.06);transition:all 0.2s;cursor:pointer}
+    .item-card:hover{box-shadow:0 4px 8px rgba(0,0,0,.1);transform:translateY(-2px)}
+    .item-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+    .item-title{margin-top:8px;font-weight:700;font-size:clamp(0.9rem,3vw,1rem);line-height:1.3}
+    .item-price{margin-top:4px;color:#c53030;font-weight:600;font-size:clamp(0.85rem,2.5vw,0.95rem)}
+  </style>
+</head>
+<body class="bg-white text-gray-900">
+  <header class="sticky top-0 bg-gradient-to-r from-red-700 via-orange-500 to-yellow-500 text-white z-50">
+    <div class="max-w-5xl mx-auto flex items-center justify-between p-4">
+      <a href="index.html" class="font-bold text-lg">Taste the Best Hot Foods</a>
+      <nav class="hidden md:flex items-center gap-4">
+        <a class="hover:underline" href="indian.html">Menu Indien</a>
+        <a class="hover:underline" href="burger.html">Burger & Kebab</a>
+        <a class="hover:underline" href="grand-plat.html">Grand Plat</a>
+        <a class="hover:underline" href="chef.html">À propos</a>
+        <a class="hover:underline" href="contact.html">Contact</a>
+        <div class="ml-4 flex items-center gap-1">
+          <button class="bg-white text-red-700 px-2 rounded">FR</button>
+          <button class="text-white px-2">EN</button>
+        </div>
+      </nav>
+      <button class="md:hidden">☰</button>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto p-4 md:p-6">
+    <a href="index.html" class="text-sm text-red-600 hover:text-red-700 font-semibold">← Retour</a>
+    <h1 class="text-2xl md:text-3xl font-bold mt-4">Grand Plat</h1>
+    <p class="text-gray-600 mt-2 text-sm md:text-base">Pour 7 à 10 personnes</p>
+    <div id="list" class="grid-list"></div>
+  </main>
+
+  <script type="module">
+    import { MENU_DATA } from './data/menu-data.js';
+
+    const container = document.getElementById('list');
+    const items = MENU_DATA.filter(i=>i.category==='grand-plat');
+
+    function useLocalImage(item, imgEl){
+      const exts = ['jpg','jpeg','png','webp','avif'];
+      let found = false;
+      let i = 0;
+      function tryNext(){
+        if(i>=exts.length){
+          imgEl.src = item.image || 'https://via.placeholder.com/400x300?text=Image';
+          return;
+        }
+        const base = item.id;
+        const candidates = [
+          `images/${base}.${exts[i]}`,
+          `images/${base.replace(/-/g,'_')}.${exts[i]}`
+        ];
+        let c = 0;
+        function tryCandidate(){
+          if(c>=candidates.length){ i++; tryNext(); return; }
+          const p = candidates[c];
+          const tester = new Image();
+          tester.onload = ()=>{ imgEl.src = p; found = true; };
+          tester.onerror = ()=>{ c++; tryCandidate(); };
+          tester.src = p;
+        }
+        tryCandidate();
+      }
+      tryNext();
+    }
+
+    if(!items.length){ container.innerHTML = '<p>Aucun grand plat disponible pour le moment.</p>'; }
+    items.forEach(it=>{
+      const a = document.createElement('a');
+      a.href = `dish.html?id=${encodeURIComponent(it.id)}`;
+      a.className = 'item-card';
+
+      const img = document.createElement('img'); img.alt = it.name.fr || it.name.en;
+      useLocalImage(it, img);
+      const h = document.createElement('div'); h.className = 'item-title'; h.textContent = it.name.fr || it.name.en;
+
+      a.appendChild(img);
+      a.appendChild(h);
+      container.appendChild(a);
+    });
+  </script>
+</body>
+</html>

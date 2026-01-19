@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Taste the Best Hot Foods — Accueil</title>
+  <meta name="description" content="Taste the Best Hot Foods — Street food indienne & sri-lankaise. Plats faits maison, menu et contact.">
+  <!-- Tailwind Play CDN (no build required) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-white text-gray-900">
+  <div id="app">
+    <!-- Header / Nav -->
+    <header class="sticky top-0 bg-gradient-to-r from-red-700 via-orange-500 to-yellow-500 text-white z-50">
+      <div class="max-w-5xl mx-auto flex items-center justify-between p-4">
+        <a href="#hero" class="font-bold text-lg">Taste the Best Hot Foods</a>
+        <nav class="hidden md:flex items-center gap-4">
+          <a class="hover:underline" href="indian.html">{{ t('nav.menu') }}</a>
+          <a class="hover:underline" href="#chef">{{ t('nav.chef') }}</a>
+          <a class="hover:underline" href="#contact">{{ t('nav.contact') }}</a>
+          <div class="ml-4 flex items-center gap-1">
+            <button @click="setLang('fr')" :class="lang==='fr' ? 'bg-white text-red-700 px-2 rounded' : 'text-white px-2'">FR</button>
+            <button @click="setLang('en')" :class="lang==='en' ? 'bg-white text-red-700 px-2 rounded' : 'text-white px-2'">EN</button>
+          </div>
+        </nav>
+        <button @click="mobileOpen = !mobileOpen" class="md:hidden">☰</button>
+      </div>
+      <div v-if="mobileOpen" class="md:hidden bg-white text-gray-900 p-4">
+        <a class="block py-1" href="indian.html" @click="mobileOpen=false">{{ t('nav.menu') }}</a>
+        <a class="block py-1" href="#chef" @click="mobileOpen=false">{{ t('nav.chef') }}</a>
+        <a class="block py-1" href="#contact" @click="mobileOpen=false">{{ t('nav.contact') }}</a>
+        <div class="mt-2">
+          <button @click="setLang('fr')" :class="lang==='fr' ? 'bg-red-600 text-white px-2 rounded' : 'px-2'">FR</button>
+          <button @click="setLang('en')" :class="lang==='en' ? 'bg-red-600 text-white px-2 rounded' : 'px-2'">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto">
+      <!-- Hero -->
+      <section id="hero" class="text-center py-8 md:py-12 px-4 md:px-6" aria-label="Héros">
+        <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight">Taste the Best Hot Foods</h1>
+        <p class="mt-3 md:mt-4 text-orange-600 text-sm md:text-base">{{ t('home.tagline') }}</p>
+        
+        <!-- Badges informatifs -->
+        <div class="mt-6 w-full flex flex-wrap justify-center gap-4 text-sm md:text-base font-semibold px-2">
+          <span class="bg-green-100 text-green-700 px-5 md:px-6 py-3 md:py-3.5 rounded-full flex-grow md:flex-grow-0 text-center">✓ 100% Halal</span>
+          <span class="bg-orange-100 text-orange-700 px-5 md:px-6 py-3 md:py-3.5 rounded-full flex-grow md:flex-grow-0 text-center">🍳 Fait maison</span>
+          <span class="bg-blue-100 text-blue-700 px-5 md:px-6 py-3 md:py-3.5 rounded-full flex-grow md:flex-grow-0 text-center">💳 Twint & Cash</span>
+          <span class="bg-purple-100 text-purple-700 px-5 md:px-6 py-3 md:py-3.5 rounded-full flex-grow md:flex-grow-0 text-center">🪑 Sur place</span>
+          <span class="bg-yellow-100 text-yellow-700 px-5 md:px-6 py-3 md:py-3.5 rounded-full flex-grow md:flex-grow-0 text-center">🅿️ Parking</span>
+        </div>
+      </section>
+
+      <!-- Nos menus et apéritifs -->
+      <section id="popular" class="px-4 md:px-6 pb-8">
+        <h2 class="text-xl md:text-2xl font-semibold">{{ t('home.popular') }}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mt-4">
+          <a href="indian.html" class="block bg-white shadow rounded overflow-hidden hover:shadow-lg transition">
+            <img src="https://source.unsplash.com/800x600/?indian-food,platter" alt="Menu Indien" class="w-full h-40 md:h-56 object-cover">
+            <div class="p-4 text-center">
+              <h3 class="font-bold text-lg md:text-xl">Menu Indien</h3>
+              <p class="text-xs md:text-sm text-gray-600 mt-1">Voir tous les plats indiens</p>
+            </div>
+          </a>
+
+          <a href="aperitifs.html" class="block bg-white shadow rounded overflow-hidden hover:shadow-lg transition">
+            <img src="https://source.unsplash.com/800x600/?samosa,spring-rolls,appetizer" alt="Apéritifs" class="w-full h-40 md:h-56 object-cover">
+            <div class="p-4 text-center">
+              <h3 class="font-bold text-lg md:text-xl">Apéritifs</h3>
+              <p class="text-xs md:text-sm text-gray-600 mt-1">Samosas, rouleaux, galettes…</p>
+            </div>
+          </a>
+
+          <a href="burger.html" class="block bg-white shadow rounded overflow-hidden hover:shadow-lg transition">
+            <img src="https://source.unsplash.com/800x600/?burger,hamburger" alt="Burger Kebab" class="w-full h-40 md:h-56 object-cover">
+            <div class="p-4 text-center">
+              <h3 class="font-bold text-lg md:text-xl">Burger Kebab</h3>
+              <p class="text-xs md:text-sm text-gray-600 mt-1">Nos burgers et kebabs maison</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Nos Grand Plat -->
+      <section id="grand-plat" class="px-4 md:px-6 pb-8">
+        <h2 class="text-xl md:text-2xl font-semibold">Nos Grand Plat</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mt-4">
+          <a href="grand-plat.html" class="block bg-white shadow rounded overflow-hidden hover:shadow-lg transition">
+            <img src="https://source.unsplash.com/800x600/?catering,large-meal" alt="Grand Plat" class="w-full h-40 md:h-56 object-cover">
+            <div class="p-4 text-center">
+              <h3 class="font-bold text-lg md:text-xl">Grand Plat</h3>
+              <p class="text-xs md:text-sm text-gray-600 mt-1">Pour 7 à 10 personnes</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Chef -->
+      <section id="chef" class="px-4 md:px-6 pb-8">
+        <h2 class="text-xl md:text-2xl font-semibold">{{ t('chef.title') }}</h2>
+        <div class="mt-4 md:flex gap-6 items-start">
+          <div class="w-full md:w-80 h-80 bg-gray-100 rounded-none overflow-hidden mb-4 md:mb-0 flex-shrink-0" style="background-color: #fafafa;">
+            <img src="images/chef_cuisine.jfif" alt="Chef Samsudeen Mohamed Zarook" class="w-full h-full" style="object-fit:contain; background-color: #fafafa;">
+          </div>
+          <div>
+            <h3 class="font-bold text-base md:text-lg">Samsudeen Mohamed Zarook — <span>{{ t('chef.role') }}</span></h3>
+            <p class="mt-2 text-gray-700 text-sm md:text-base">{{ t('chef.description') }}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="px-4 md:px-6 pb-12">
+        <h2 class="text-xl md:text-2xl font-semibold">{{ t('contact.title') }}</h2>
+        
+        <!-- Horaires Tableau -->
+        <div class="mt-6 bg-white rounded-lg shadow-md overflow-hidden">
+          <div class="p-4 bg-gradient-to-r from-red-700 via-orange-500 to-yellow-500 text-white">
+            <h3 class="font-bold text-lg">🕐 Horaires d'ouverture</h3>
+          </div>
+          <div class="divide-y divide-gray-200">
+            <div class="flex justify-between items-center p-3 hover:bg-gray-50">
+              <span class="font-semibold text-sm md:text-base">Lundi</span>
+              <span class="text-sm md:text-base text-gray-700">11h30 - 14h00 <span class="text-green-600">+ Soir*</span></span>
+            </div>
+            <div class="flex justify-between items-center p-3 hover:bg-gray-50">
+              <span class="font-semibold text-sm md:text-base">Mardi</span>
+              <span class="text-sm md:text-base text-gray-700">11h30 - 14h00 <span class="text-green-600">+ Soir*</span></span>
+            </div>
+            <div class="flex justify-between items-center p-3 hover:bg-gray-50">
+              <span class="font-semibold text-sm md:text-base">Mercredi</span>
+              <span class="text-sm md:text-base text-gray-700">11h30 - 14h00 <span class="text-green-600">+ Soir*</span></span>
+            </div>
+            <div class="flex justify-between items-center p-3 hover:bg-gray-50">
+              <span class="font-semibold text-sm md:text-base">Jeudi</span>
+              <span class="text-sm md:text-base text-gray-700">11h30 - 14h00 <span class="text-green-600">+ Soir*</span></span>
+            </div>
+            <div class="flex justify-between items-center p-3 hover:bg-gray-50">
+              <span class="font-semibold text-sm md:text-base">Vendredi</span>
+              <span class="text-sm md:text-base text-gray-700">11h30 - 14h00 <span class="text-green-600">+ Soir*</span></span>
+            </div>
+            <div class="flex justify-between items-center p-3 bg-red-50">
+              <span class="font-semibold text-sm md:text-base">Samedi</span>
+              <span class="text-sm md:text-base text-red-600 font-semibold">Fermé**</span>
+            </div>
+            <div class="flex justify-between items-center p-3 bg-red-50">
+              <span class="font-semibold text-sm md:text-base">Dimanche</span>
+              <span class="text-sm md:text-base text-red-600 font-semibold">Fermé**</span>
+            </div>
+          </div>
+          <div class="p-3 bg-yellow-50 border-t border-yellow-200">
+            <p class="text-sm md:text-base text-gray-700 mb-2 font-semibold">⚠️ <strong>Commandes du soir :</strong> Disponibles du lundi au vendredi, à retirer au Parking Coop Prélaz.</p>
+            <p class="text-sm md:text-base text-gray-700 font-semibold"><strong>** Samedi & Dimanche :</strong> Commandes acceptées sur réservation à l'avance.</p>
+          </div>
+        </div>
+
+        <div class="mt-4 space-y-2 text-sm md:text-base">
+          <p class="mt-3 text-lg md:text-2xl">☎ <a class="text-red-600 font-bold hover:underline" :href="'tel:'+phone">{{ phone }}</a></p>
+          <p class="mt-1 text-xs md:text-sm text-gray-600">{{ t('contact.orderNote') }}</p>
+        </div>
+
+        <!-- Google Maps -->
+        <div class="mt-8 space-y-8">
+          <!-- Carte 1: La Caravane -->
+          <div>
+            <div class="flex justify-between items-center mb-3 flex-wrap gap-2">
+              <h3 class="text-lg md:text-xl font-semibold">📍 La Caravane — 11h30-14h00</h3>
+              <a class="inline-block px-4 py-2 bg-red-600 text-white text-sm font-semibold rounded hover:bg-red-700 transition" href="https://www.google.com/maps/place/Zarook+-+Indien+%C3%A0+l'emporter/@46.5220339,6.5294186,19.73z/data=!4m6!3m5!1s0x478c3100570dc7e7:0x7178e87e5ab7a967!8m2!3d46.5220489!4d6.5295015!16s%2Fg%2F11wbjcv4gr?entry=ttu&g_ep=EgoyMDI2MDExMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">VOIR SUR GOOGLE MAPS</a>
+            </div>
+            <iframe class="w-full h-80 md:h-96 border-0 shadow-lg" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d347.8!2d6.5295015!3d46.5220489!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x478c3100570dc7e7%3A0x7178e87e5ab7a967!2sZarook%20-%20Indien%20%C3%A0%20l'emporter!5e0!3m2!1sfr!2sch!4v1704067200000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <div class="mt-3 p-3 bg-white rounded shadow-sm border-l-4 border-red-600">
+              <p class="text-sm md:text-base"><strong>Zarook - Indien à l'emporter</strong><br>ZI Le Tresi 2, 1028 Préverenges</p>
+            </div>
+          </div>
+
+          <!-- Carte 2: Parking Coop Prélaz -->
+          <div>
+            <div class="flex justify-between items-center mb-3 flex-wrap gap-2">
+              <h3 class="text-lg md:text-xl font-semibold">📍 Commandes du soir</h3>
+              <a class="inline-block px-4 py-2 bg-red-600 text-white text-sm font-semibold rounded hover:bg-red-700 transition" href="https://www.google.com/maps/search/pr%C3%A9laz/@46.5265403,6.611236,21z?entry=ttu&g_ep=EgoyMDI2MDExMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">VOIR SUR GOOGLE MAPS</a>
+            </div>
+            <iframe class="w-full h-80 md:h-96 border-0 shadow-lg" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d86.9!2d6.611236!3d46.5265403!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDbCsDMxJzM1LjUiTiA2wrAzNic0MC41IkU!5e0!3m2!1sfr!2sch!4v1704067300000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <div class="mt-3 p-3 bg-white rounded shadow-sm border-l-4 border-red-600">
+              <p class="text-sm md:text-base"><strong>Parking Coop Prélaz</strong><br>1004 Lausanne</p>
+              <p class="mt-2 text-xs md:text-sm italic text-gray-600">Pour les commandes du soir, venez chercher ici.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Avis clients -->
+        <div class="mt-12">
+          <h2 class="text-xl md:text-2xl font-semibold text-center mb-8">⭐ Ce que nos clients disent</h2>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <!-- Avis 1 -->
+            <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-xl transition border-l-4 border-yellow-400">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-yellow-400 text-lg font-bold">★★★★★</span>
+              </div>
+              <p class="text-gray-700 text-sm md:text-base mb-4 italic">"Les plats sont trop bons ! Merci beaucoup Zarook, avec mes collègues on adore ta cuisine !"</p>
+              <p class="text-gray-600 text-sm font-semibold">— Daniela S.</p>
+              <p class="text-gray-500 text-xs">Local Guide · Il y a 6 mois</p>
+            </div>
+
+            <!-- Avis 2 -->
+            <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-xl transition border-l-4 border-yellow-400">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-yellow-400 text-lg font-bold">★★★★☆</span>
+              </div>
+              <p class="text-gray-700 text-sm md:text-base mb-4 italic">"Choix de nourriture variées le midi. Madame et Monsieur mettent la main à la pâte pour servir des plats rapidement."</p>
+              <p class="text-gray-600 text-sm font-semibold">— Julien Delporte</p>
+              <p class="text-gray-500 text-xs">Local Guide · Il y a un an</p>
+            </div>
+          </div>
+
+          <!-- Lien vers Google Reviews -->
+          <div class="text-center mt-8">
+            <a class="inline-block px-6 py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition shadow-md" href="https://www.google.com/maps/place/Zarook+-+Indien+%C3%A0+l'emporter/@46.5220339,6.5294186,19z/data=!4m8!3m7!1s0x478c3100570dc7e7:0x7178e87e5ab7a967!8m2!3d46.5220489!4d6.5295015!9m1!1b1!16s%2Fg%2F11wbjcv4gr?entry=ttu&g_ep=EgoyMDI2MDExMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">
+              📝 Voir tous les avis sur Google
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="text-center py-6 md:py-8 px-4 text-gray-600 text-sm md:text-base">
+      &copy; <span id="year">{{ year }}</span> Taste the Best Hot Foods
+    </footer>
+
+    <!-- Dish Modal -->
+    <div v-if="modalOpen" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4" @click.self="closeModal" role="dialog" aria-modal="true">
+      <div class="bg-white rounded p-4 md:p-6 w-full max-w-xl max-h-[90vh] overflow-y-auto" @keydown.esc="closeModal" tabindex="-1">
+        <button class="float-right text-gray-500 text-2xl leading-none" @click="closeModal">✕</button>
+        <h3 class="text-lg md:text-xl font-bold mb-2">{{ activeDish.name[lang] }}</h3>
+        <p class="text-sm md:text-base text-gray-700">{{ activeDish.description[lang] }}</p>
+        <div v-if="activeDish.largeOptions && activeDish.largeOptions.length" class="mt-4">
+          <strong class="text-sm md:text-base">Options :</strong>
+          <ul class="list-disc pl-6 text-sm md:text-base">
+            <li v-for="opt in activeDish.largeOptions" :key="opt.label">{{ opt.label }} — {{ opt.price ? opt.price + ' CHF' : t('price.tbc') }}</li>
+          </ul>
+        </div>
+        <p class="mt-4 font-semibold text-red-600 text-base md:text-lg">{{ activeDish.price ? activeDish.price.toFixed(2) + ' CHF' : '' }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vue 3 CDN -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

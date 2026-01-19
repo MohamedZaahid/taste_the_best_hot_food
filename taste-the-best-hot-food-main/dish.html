@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fiche plat</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .dish-container{max-width:960px;margin:2rem auto;display:flex;flex-direction:column;gap:1.5rem;align-items:stretch;padding:0 1rem}
+    @media(min-width:768px){.dish-container{flex-direction:row;gap:2rem;align-items:flex-start;padding:0}}
+    .dish-image{flex:1;min-width:0}
+    .dish-image img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block}
+    .dish-image img.loose-fit{object-fit:contain;padding:12px;background:#fafafa}
+    .dish-info{flex:1;display:flex;flex-direction:column}
+    .dish-title{font-size:clamp(1.3rem,5vw,1.8rem);margin-bottom:0.75rem;margin-top:0}
+    .dish-price{color:#c53030;font-weight:700;margin-top:1rem;font-size:clamp(1rem,3vw,1.3rem)}
+    .dish-options{margin-top:1rem;margin-bottom:1rem}
+    .dish-options strong{font-size:clamp(0.95rem,2vw,1.05rem)}
+    .dish-options ul{padding-left:1.5rem;font-size:clamp(0.9rem,2vw,1rem)}
+    .dish-desc{font-size:clamp(0.95rem,2vw,1.05rem);line-height:1.6;margin-bottom:1rem;color:#333}
+    .lightbox{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);z-index:9999;align-items:center;justify-content:center}
+    .lightbox.active{display:flex}
+    .lightbox-content{position:relative;max-width:90%;max-height:90%;display:flex;align-items:center;justify-content:center}
+    .lightbox-img{max-width:100%;max-height:90vh;object-fit:contain}
+    .lightbox-close{position:absolute;top:-40px;right:0;color:white;font-size:40px;cursor:pointer;background:none;border:none;padding:0 10px}
+    .lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);color:white;font-size:48px;cursor:pointer;background:rgba(0,0,0,0.5);border:none;padding:10px 20px;user-select:none}
+    .lightbox-prev{left:-60px}
+    .lightbox-next{right:-60px}
+    .lightbox-counter{position:absolute;bottom:-40px;left:50%;transform:translateX(-50%);color:white;font-size:18px}
+    @media(max-width:768px){.lightbox-prev{left:10px}.lightbox-next{right:10px}}
+  </style>
+</head>
+<body class="bg-white text-gray-900">
+  <header class="sticky top-0 bg-gradient-to-r from-red-700 via-orange-500 to-yellow-500 text-white z-50">
+    <div class="max-w-5xl mx-auto flex items-center justify-between p-4">
+      <a href="index.html" class="font-bold text-lg">Taste the Best Hot Foods</a>
+      <nav class="hidden md:flex items-center gap-4">
+        <a class="hover:underline" href="indian.html">Menu Indien</a>
+        <a class="hover:underline" href="burger.html">Burger & Kebab</a>
+        <a class="hover:underline" href="grand-plat.html">Grand Plat</a>
+        <a class="hover:underline" href="chef.html">À propos</a>
+        <a class="hover:underline" href="contact.html">Contact</a>
+        <div class="ml-4 flex items-center gap-1">
+          <button class="bg-white text-red-700 px-2 rounded">FR</button>
+          <button class="text-white px-2">EN</button>
+        </div>
+      </nav>
+      <button class="md:hidden">☰</button>
+    </div>
+  </header>
+
+  <div id="lightbox" class="lightbox">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightbox-close">&times;</button>
+      <button class="lightbox-nav lightbox-prev" id="lightbox-prev">&#8249;</button>
+      <img id="lightbox-img" src="" alt="" class="lightbox-img">
+      <button class="lightbox-nav lightbox-next" id="lightbox-next">&#8250;</button>
+      <div class="lightbox-counter" id="lightbox-counter"></div>
+    </div>
+  </div>
+
+  <main class="max-w-5xl mx-auto p-4 md:p-6">
+    <a id="back-link" href="index.html" class="text-xs md:text-sm text-white bg-red-600 px-3 py-1 rounded inline-block hover:bg-red-700 transition">← Retour</a>
+    <div id="dish" class="dish-container bg-white p-4 md:p-6 rounded shadow mt-4">
+      <div class="dish-image" style="position:relative;">
+        <img id="dish-img" src="https://via.placeholder.com/800x600?text=Image" alt="Plat" style="cursor:pointer;">
+        <div id="gallery-nav" style="display:none; position:absolute; bottom:10px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,0.6); padding:8px 16px; border-radius:20px; color:white; font-size:14px;"></div>
+      </div>
+      <div class="dish-info">
+        <h1 id="dish-name" class="dish-title">Nom du plat</h1>
+        <p id="dish-desc">Description...</p>
+        <div id="dish-options"></div>
+        <p id="dish-price" class="dish-price"></p>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { MENU_DATA } from './data/menu-data.js';
+
+    // Back-link: prefer referrer if it's indian.html or aperitifs.html
+    (function(){
+      const back = document.getElementById('back-link');
+      try{
+        const ref = document.referrer;
+        if(ref && /indian\.html$/.test(ref)) back.href = 'indian.html';
+        else if(ref && /aperitifs\.html$/.test(ref)) back.href = 'aperitifs.html';
+      }catch(e){/* ignore */}
+    })();
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    const item = MENU_DATA.find(i=>i.id===id);
+
+    const nameEl = document.getElementById('dish-name');
+    const descEl = document.getElementById('dish-desc');
+    const imgEl = document.getElementById('dish-img');
+    const priceEl = document.getElementById('dish-price');
+    const optionsEl = document.getElementById('dish-options');
+
+    function useLocalImage(item, imgEl){
+      const exts = ['jpg','jpeg','png','webp','avif'];
+      let i = 0;
+      function tryNext(){
+        if(i>=exts.length){ imgEl.src = item.image || imgEl.src; return; }
+        const base = item.id;
+        const candidates = [
+          `images/${base}.${exts[i]}`,
+          `images/${base.replace(/-/g,'_')}.${exts[i]}`
+        ];
+        let c = 0;
+        function tryCandidate(){
+          if(c>=candidates.length){ i++; tryNext(); return; }
+          const p = candidates[c];
+          const tester = new Image();
+          tester.onload = ()=>{ imgEl.src = p; };
+          tester.onerror = ()=>{ c++; tryCandidate(); };
+          tester.src = p;
+        }
+        tryCandidate();
+      }
+      tryNext();
+    }
+
+    if(!item){
+      nameEl.textContent = 'Plat introuvable';
+      descEl.textContent = '';
+      priceEl.textContent = '';
+    } else {
+      nameEl.textContent = item.name.fr || item.name.en;
+      const desc = item.description.fr || item.description.en || '';
+      if(desc && desc.includes('\n')){
+        const ul = document.createElement('ul');
+        ul.className = 'list-disc pl-6 space-y-1';
+        desc.split('\n').forEach(line=>{
+          if(line.trim()){
+            const li = document.createElement('li');
+            li.textContent = line.trim();
+            ul.appendChild(li);
+          }
+        });
+        descEl.innerHTML = '';
+        descEl.appendChild(ul);
+      } else {
+        descEl.textContent = desc;
+      }
+      imgEl.alt = item.name.fr || item.name.en;
+      useLocalImage(item, imgEl);
+      if(item.id==='kottu-rotti'){ imgEl.classList.add('loose-fit'); }
+      priceEl.textContent = item.price ? (item.price.toFixed(2) + ' CHF') : '';
+
+      // Gallery navigation
+      if(item.gallery && item.gallery.length > 1){
+        let currentIndex = 0;
+        const galleryNav = document.getElementById('gallery-nav');
+        galleryNav.style.display = 'block';
+        const updateGallery = ()=>{
+          imgEl.src = item.gallery[currentIndex];
+          galleryNav.textContent = `${currentIndex + 1} / ${item.gallery.length}`;
+        };
+        updateGallery();
+        
+        // Auto slide every 3 seconds
+        const autoSlide = setInterval(()=>{
+          currentIndex = (currentIndex + 1) % item.gallery.length;
+          updateGallery();
+        }, 3000);
+        
+        // Lightbox functionality
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCounter = document.getElementById('lightbox-counter');
+        const lightboxClose = document.getElementById('lightbox-close');
+        const lightboxPrev = document.getElementById('lightbox-prev');
+        const lightboxNext = document.getElementById('lightbox-next');
+        
+        const updateLightbox = ()=>{
+          lightboxImg.src = item.gallery[currentIndex];
+          lightboxCounter.textContent = `${currentIndex + 1} / ${item.gallery.length}`;
+        };
+        
+        imgEl.onclick = ()=>{
+          lightbox.classList.add('active');
+          updateLightbox();
+          clearInterval(autoSlide);
+        };
+        
+        lightboxClose.onclick = ()=>{
+          lightbox.classList.remove('active');
+        };
+        
+        lightbox.onclick = (e)=>{
+          if(e.target === lightbox) lightbox.classList.remove('active');
+        };
+        
+        lightboxPrev.onclick = (e)=>{
+          e.stopPropagation();
+          currentIndex = (currentIndex - 1 + item.gallery.length) % item.gallery.length;
+          updateLightbox();
+          updateGallery();
+        };
+        
+        lightboxNext.onclick = (e)=>{
+          e.stopPropagation();
+          currentIndex = (currentIndex + 1) % item.gallery.length;
+          updateLightbox();
+          updateGallery();
+        };
+        
+        document.addEventListener('keydown', (e)=>{
+          if(!lightbox.classList.contains('active')) return;
+          if(e.key === 'Escape') lightbox.classList.remove('active');
+          if(e.key === 'ArrowLeft') lightboxPrev.click();
+          if(e.key === 'ArrowRight') lightboxNext.click();
+        });
+      }
+
+      if(item.largeOptions && item.largeOptions.length){
+        const h = document.createElement('h3'); h.textContent = 'Options'; optionsEl.appendChild(h);
+        const ul = document.createElement('ul');
+        item.largeOptions.forEach(opt=>{
+          const li = document.createElement('li');
+          li.textContent = opt.label + (opt.price ? (' — ' + opt.price + ' CHF') : ' — prix sur demande');
+          ul.appendChild(li);
+        });
+        optionsEl.appendChild(ul);
+      }
+    }
+  </script>
+</body>
+</html>
